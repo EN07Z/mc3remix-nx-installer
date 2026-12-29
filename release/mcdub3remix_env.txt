@@ -5,6 +5,14 @@
 # Quiet logging for minimum CPU / SD overhead in normal play.
 RECOMP_QUIET=1
 
+# Game language (PAL Europe disc supports en, fr, de, es, it; USA is English).
+# Uncomment one line below (or set 1-9) to change the language.
+#RECOMP_LANGUAGE=en
+#RECOMP_LANGUAGE=fr
+#RECOMP_LANGUAGE=de
+#RECOMP_LANGUAGE=es
+#RECOMP_LANGUAGE=it
+
 # Resolution scale: "auto" (default) = 720p handheld (1.5 -> 1280x720) and
 # 1080p docked (2.25 -> 1920x1080), with live dock/undock & ReverseNX-RT
 # switching. Set a fixed number (e.g. 1.0, 1.5, 2.25) to override.
