@@ -5,7 +5,8 @@
 # Quiet logging for minimum CPU / SD overhead in normal play.
 RECOMP_QUIET=1
 
-# Game language (PAL Europe disc supports en, fr, de, es, it; USA is English).
+# Game language: en, fr, de, es, it (works on both EUR and USA discs; enables
+# PAL-60 automatically for multi-language text while keeping 60 Hz / 30 FPS).
 # Uncomment one line below (or set 1-9) to change the language.
 #RECOMP_LANGUAGE=en
 #RECOMP_LANGUAGE=fr
