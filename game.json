@@ -10,14 +10,14 @@
   "editions": {
     "eur": {
       "label": "PAL (Europe — En/Fr/De/Es/It)",
-      "folder": "game-eur",
+      "folder": "game",
       "fnv1a64": "4438fd3ef9473ce0",
       "region": 4,
       "version": 6
     },
     "usa": {
       "label": "NTSC-U (USA — English)",
-      "folder": "game-usa",
+      "folder": "game",
       "fnv1a64": "b9644e6610d2f14a",
       "region": 1,
       "version": 5
