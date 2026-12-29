@@ -46,7 +46,5 @@ node test/verify_installer.mjs <path-to-extracted-game-folder>
 Outputs in `test/out_*` and `*.zip` contain game-derived files and must never be committed or distributed.
 
 ## Credits & License
-
-- Follows the layout and streaming architecture of [renut_nx_ultimate_installer](https://github.com/ChanseyIsTheBest/renut_nx_ultimate_installer), [juiced2-nx-installer](https://github.com/EN07Z/juiced2-nx-installer), and [itc-nx-installer](https://github.com/EN07Z/itc-nx-installer) (GPL-3.0).
 - Third-party components are credited in [NOTICES.md](NOTICES.md).
 - Licensed under **GPL-3.0** (see [LICENSE](LICENSE)).
