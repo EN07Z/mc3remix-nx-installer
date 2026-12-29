@@ -75,6 +75,12 @@
 
   <section>
     <h2>2. Create the package</h2>
+    <label class="option"><input id="compress" type="checkbox" checked>
+      <span>Compress game files (<code>.lz4b</code>, recommended — saves ~1.3 GB on the SD card).
+        Packs main archives &amp; chunks (<code>assets_x.dat</code>, <code>assets_x.dat_2</code>, <code>*.xbpf</code>, <code>*.xbck</code>)
+        with <strong>LZ4 HC</strong> (level 9, 256 KB blocks) and sound/bank files (<code>banks.dat</code>, <code>*.xwb</code>)
+        with <strong>ZXC</strong> (level 7, 512 KB blocks) across all CPU cores, transparently decompressed by the Switch port.
+        <code>default.xbe</code>, <code>.bik</code> movies, and already-compressed archives are copied as-is.</span></label>
     <label class="option"><input id="skip-updates" type="checkbox" checked>
       <span>Skip Xbox Live / dashboard update files (recommended: omits <code>dashupdate.xbe</code>,
         <code>update.xbe</code>, <code>downloader.xbe</code>, and <code>TDATA/</code>, saving ~60 MB on the SD card).</span></label>

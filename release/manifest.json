@@ -4,11 +4,12 @@
   "author": "Laure Ladastra, EN07Z",
   "version": "1.0.0",
   "shader_modules": 199,
+  "lz4b": true,
   "files": [
     {
       "path": "mc3remix-nx-eur.nro",
-      "size": 33374031,
-      "sha256": "a6fc68d959c2ca7e92cbd3b821c42567a592572c1689c6f2a9593bf3408dee53"
+      "size": 33464143,
+      "sha256": "0c69cccba32a945d123fd29e23e80ea48840b263fbb3da5d27c01e08cd43c2e1"
     },
     {
       "path": "shaders/mc3dub.dkpk",

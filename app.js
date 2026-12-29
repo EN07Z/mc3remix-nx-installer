@@ -1,6 +1,7 @@
 import { listXiso } from './lib/xiso.js';
 import { checkGameFiles } from './lib/game_check.js';
 import { ZipWriter, zipSize } from './lib/zip.js';
+import { CODECS, SUFFIX, codecFor, pack } from './lib/lz4b.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -72,6 +73,7 @@ async function handleIso(file) {
       path: e.path.replace(/\\/g, '/'),
       size: e.size,
       readAll: () => read(e.offset, e.size),
+      readRange: (off, len) => read(e.offset + off, len),
       readChunks: () => readBlobChunks(file.slice(e.offset, e.offset + e.size)),
     }));
     await verifyFiles(files);
@@ -98,6 +100,7 @@ async function handleFolder(fileList) {
       path: rel.replace(/\\/g, '/'),
       size: f.size,
       readAll: async () => new Uint8Array(await f.arrayBuffer()),
+      readRange: async (off, len) => new Uint8Array(await f.slice(off, off + len).arrayBuffer()),
       readChunks: () => readBlobChunks(f),
     };
   });
@@ -221,6 +224,67 @@ async function fetchReleaseBytes(relPath) {
   return new Uint8Array(await res.arrayBuffer());
 }
 
+async function createPackPool() {
+  const count = Math.max(1, Math.min(navigator.hardwareConcurrency || 4, 8));
+  const workers = [];
+  const pending = new Map();
+  let nextId = 1;
+  let rr = 0;
+
+  for (let i = 0; i < count; i++) {
+    const w = new Worker('./pack_worker.js', { type: 'module' });
+    workers.push(w);
+  }
+
+  await Promise.all(workers.map((w) => new Promise((resolve, reject) => {
+    const onMsg = ({ data }) => {
+      if (data && data.ready) {
+        w.removeEventListener('message', onMsg);
+        w.removeEventListener('error', onErr);
+        resolve(data);
+      }
+    };
+    const onErr = (err) => {
+      w.removeEventListener('message', onMsg);
+      w.removeEventListener('error', onErr);
+      reject(new Error(err.message || 'Failed to start compression worker'));
+    };
+    w.addEventListener('message', onMsg);
+    w.addEventListener('error', onErr);
+  })));
+
+  for (const w of workers) {
+    w.onmessage = ({ data }) => {
+      const p = pending.get(data.id);
+      if (p) {
+        pending.delete(data.id);
+        p.resolve(data.bytes);
+      }
+    };
+    w.onerror = (err) => {
+      for (const [, p] of pending) p.reject(new Error(err.message || 'Compression worker error'));
+      pending.clear();
+    };
+  }
+
+  return {
+    count,
+    compress(bytes, codec) {
+      const id = nextId++;
+      const { level, block } = CODECS[codec];
+      const w = workers[rr++ % workers.length];
+      return new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        w.postMessage({ id, bytes, codec, level, block }, [bytes.buffer]);
+      });
+    },
+    close() {
+      for (const w of workers) w.terminate();
+      workers.length = 0;
+    },
+  };
+}
+
 async function buildPackage() {
   state.busy = true;
   updateCreateButton();
@@ -230,11 +294,13 @@ async function buildPackage() {
   $('log').textContent = '';
 
   let sink = null;
+  let pool = null;
   try {
     const pkg = state.game.package;
     const prefix = `switch/${pkg}/`;
     const skip = makeSkipper();
     const includeEnv = $('include-env').checked;
+    const doCompress = $('compress').checked;
 
     log('Fetching release files...');
     const nroBytes = await fetchReleaseBytes(state.game.nro);
@@ -258,47 +324,87 @@ async function buildPackage() {
     }
 
     const gamePrefix = `${prefix}${state.detected.folder}/`;
-    const manifestEntries = [
-      ...staticEntries.map((e) => ({ path: e.path, size: e.bytes.length })),
-      ...gameFiles.map((f) => ({ path: `${gamePrefix}${f.path}`, size: f.size })),
-    ];
-    const totalArchiveSize = zipSize(manifestEntries);
-    const totalPayloadBytes = manifestEntries.reduce((s, e) => s + e.size, 0);
+    const plan = gameFiles.map((f) => {
+      const codec = doCompress ? codecFor(f.path, f.size) : null;
+      return { f, codec, zipPath: `${gamePrefix}${f.path}${codec ? SUFFIX : ''}` };
+    });
+    const toPackCount = plan.filter((p) => p.codec).length;
 
-    log(`Creating ${pkg}.zip (${manifestEntries.length} files, ${fmtBytes(totalArchiveSize)})...`);
+    let totalArchiveSize = null;
+    if (!doCompress || toPackCount === 0) {
+      const manifestEntries = [
+        ...staticEntries.map((e) => ({ path: e.path, size: e.bytes.length })),
+        ...plan.map((p) => ({ path: p.zipPath, size: p.f.size })),
+      ];
+      totalArchiveSize = zipSize(manifestEntries);
+    } else {
+      log(`Starting LZ4/ZXC compression pool for ${toPackCount} compressible file(s)...`);
+      pool = await createPackPool();
+      log(`Compression pool ready (${pool.count} worker threads).`);
+    }
+
+    const totalPayloadBytes = staticEntries.reduce((s, e) => s + e.bytes.length, 0)
+      + gameFiles.reduce((s, f) => s + f.size, 0);
+
     const zipName = `${pkg}.zip`;
+    log(totalArchiveSize !== null
+      ? `Creating ${zipName} (${staticEntries.length + plan.length} files, ${fmtBytes(totalArchiveSize)})...`
+      : `Creating ${zipName} (${staticEntries.length + plan.length} files, streaming compressed)...`);
     sink = await registerDownload(zipName, totalArchiveSize);
     const writer = new ZipWriter(sink);
 
-    let doneBytes = 0;
-    const onChunk = (c) => {
-      doneBytes += c.length;
-      bar.value = Math.min(1, doneBytes / Math.max(1, totalPayloadBytes));
+    let doneRawBytes = 0;
+    let savedBytes = 0;
+    const addRawProgress = (n) => {
+      doneRawBytes += n;
+      bar.value = Math.min(1, doneRawBytes / Math.max(1, totalPayloadBytes));
     };
 
     for (const e of staticEntries) {
-      await writer.addFile(e.path, e.bytes.length, [e.bytes], onChunk);
+      await writer.addFile(e.path, e.bytes.length, [e.bytes], (c) => addRawProgress(c.length));
       log(`  + ${e.path} (${fmtBytes(e.bytes.length)})`);
     }
 
     let lastLog = 0;
-    for (let i = 0; i < gameFiles.length; i++) {
-      const f = gameFiles[i];
-      await writer.addFile(`${gamePrefix}${f.path}`, f.size, f.readChunks(), onChunk);
-      const now = performance.now();
-      if (now - lastLog > 250 || i === gameFiles.length - 1 || f.size > 50e6) {
-        log(`  [${i + 1}/${gameFiles.length}] ${f.path} (${fmtBytes(f.size)})`);
-        lastLog = now;
+    for (let i = 0; i < plan.length; i++) {
+      const { f, codec, zipPath } = plan[i];
+      if (codec && pool) {
+        const packedSize = await writer.addStream(
+          zipPath,
+          pack({ size: f.size, read: f.readRange }, (b, c) => pool.compress(b, c), {
+            codec,
+            onRaw: addRawProgress,
+          }),
+        );
+        savedBytes += f.size - packedSize;
+        const now = performance.now();
+        if (now - lastLog > 200 || i === plan.length - 1 || f.size > 10e6) {
+          const pct = ((packedSize * 100) / Math.max(1, f.size)).toFixed(1);
+          log(`  [${i + 1}/${plan.length}] ${f.path} [${codec}] ${fmtBytes(f.size)} -> ${fmtBytes(packedSize)} (${pct}%)`);
+          lastLog = now;
+        }
+      } else {
+        await writer.addFile(zipPath, f.size, f.readChunks(), (c) => addRawProgress(c.length));
+        const now = performance.now();
+        if (now - lastLog > 250 || i === plan.length - 1 || f.size > 50e6) {
+          log(`  [${i + 1}/${plan.length}] ${f.path} (${fmtBytes(f.size)})`);
+          lastLog = now;
+        }
       }
     }
 
     const finalSize = await writer.finish();
     bar.value = 1;
-    log(`Done! ${zipName} written (${fmtBytes(finalSize)}). Extract it to the root of your Switch SD card.`);
+    if (doCompress && toPackCount > 0) {
+      log(`Done! ${zipName} written (${fmtBytes(finalSize)}, saved ${fmtBytes(savedBytes)} via .lz4b). Extract it to the root of your Switch SD card.`);
+    } else {
+      log(`Done! ${zipName} written (${fmtBytes(finalSize)}). Extract it to the root of your Switch SD card.`);
+    }
   } catch (err) {
     if (sink) sink.abort(err);
     log(`Error: ${err.message}`, true);
   } finally {
+    if (pool) pool.close();
     state.busy = false;
     updateCreateButton();
   }
