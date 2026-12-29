@@ -38,6 +38,11 @@ RECOMP_QUIET=1
 # HUD indicator overscan & wrap-border fix (ON by default; set 0 to disable).
 #MC3_HUD_INDICATOR_FIX=1
 
+# Flip A<->B and X<->Y on default driving presets so Handbrake=B (bottom),
+# Weight Transfer=A (right), Nitro=Y (left), Look Back=X (top) while menus
+# keep A=Accept / B=Back (ON by default; auto-off if RECOMP_PAD_LAYOUT=position).
+#MC3_DRIVE_FLIP_FACE=1
+
 # Maxwell GPU features (ON by default; set 0 only for troubleshooting).
 #RECOMP_DK_TILED_CACHE=1
 #RECOMP_DK_Z_COMPRESS=1
