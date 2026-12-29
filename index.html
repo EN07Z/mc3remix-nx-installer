@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mc3remix-nx web installer</title>
+  <meta name="description" content="Builds the Nintendo Switch package of Midnight Club 3: DUB Edition Remix from your own copy of the game, in your browser.">
+  <link rel="icon" href="./icon.jpg">
+  <style>
+    /* mc3remix-nx-installer: Tokyo skyline amber/gold, electric cyan & crimson on midnight black */
+    :root { color-scheme: dark; --bg: #070810; --panel: rgba(15, 17, 29, .88); --inset: rgba(5, 6, 14, .84); --text: #f4f3ff;
+      --muted: #aab0c9; --accent: #ffb02e; --sky: #25b8ff; --primary: #c82333; --good: #5fd27f; --bad: #ff6b6b;
+      --line: rgba(255, 255, 255, .12); }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
+      font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+      background: radial-gradient(60% 45% at 85% 10%, rgba(255, 176, 46, .18), transparent 70%),
+                  radial-gradient(65% 50% at 12% 20%, rgba(37, 184, 255, .20), transparent 70%),
+                  radial-gradient(50% 40% at 50% 95%, rgba(200, 35, 51, .12), transparent 70%), var(--bg); }
+    main { max-width: 860px; margin: 0 auto; padding: 28px 16px; display: flex; flex-direction: column; gap: 14px; }
+    header { text-align: center; }
+    h1 { font-size: 2.2rem; font-weight: 900; margin: 0 0 12px; overflow-wrap: anywhere; }
+    h1 span { color: var(--accent); }
+    .icon { display: block; width: 160px; height: 160px; margin: 0 auto 14px; border-radius: 22px; object-fit: cover;
+      border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .55); }
+    .lead { color: var(--muted); margin: 0 auto; max-width: 680px; }
+    .version { display: inline-block; margin-top: 10px; padding: 2px 10px; border: 1px solid var(--accent); border-radius: 999px;
+      color: var(--accent); font-size: .85rem; font-weight: 700; }
+    section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+    h2 { font-size: 1.1em; margin: 0 0 10px; }
+    button, label.button { display: inline-block; background: #182342; color: #fff; border: 1px solid #314b80; border-radius: 10px;
+      padding: .5em 1.05em; font: inherit; font-weight: 700; cursor: pointer; margin: 0 6px 6px 0; }
+    button.primary:not(:disabled) { background: var(--primary); border-color: #ff6b78; }
+    button:disabled { background: #111626; border-color: #111626; color: #5b6380; cursor: default; }
+    input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .chosen { color: var(--muted); margin-top: 8px; }
+    .detected { margin-top: 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+      word-break: break-word; }
+    .detected.good { border-color: var(--good); color: var(--good); }
+    .detected.bad { border-color: var(--bad); color: var(--bad); }
+    .option { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 12px; color: var(--muted); }
+    .option input { margin-top: 5px; }
+    progress { width: 100%; height: 12px; margin-top: 12px; accent-color: var(--sky); }
+    #log { font: 13px/1.45 ui-monospace, monospace; color: var(--muted); white-space: pre-wrap; max-height: 14em; overflow: auto;
+      margin-top: 8px; }
+    .error { color: var(--bad); }
+    ol { margin: 0; padding-left: 20px; }
+    code { overflow-wrap: anywhere; background: rgba(0, 0, 0, .45); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
+    .note { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
+    footer { text-align: center; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span data-game="package">mc3remix-nx</span> web installer</h1>
+    <img class="icon" src="./icon.jpg" alt="Midnight Club 3: DUB Edition Remix" width="160" height="160" onerror="this.hidden = true">
+    <p class="lead">Builds the <strong>Nintendo Switch</strong> package of <strong data-game="title">Midnight Club 3: DUB Edition Remix</strong> from your own
+      copy. Everything runs in <strong>this browser</strong>: nothing is uploaded.</p>
+    <span class="version" id="version"></span>
+  </header>
+
+  <section>
+    <h2>1. Choose your game</h2>
+    <label class="button" for="iso">Choose the disc image (.iso)</label>
+    <label class="button" for="folder">Choose an extracted folder</label>
+    <input id="iso" type="file" accept=".iso,.xiso">
+    <input id="folder" type="file" webkitdirectory>
+    <p class="note" data-text="game"></p>
+    <div class="chosen" id="chosen">Nothing chosen yet.</div>
+    <div class="detected" id="detected" hidden></div>
+  </section>
+
+  <section>
+    <h2>2. Create the package</h2>
+    <label class="option"><input id="skip-updates" type="checkbox" checked>
+      <span>Skip Xbox Live / dashboard update files (recommended: omits <code>dashupdate.xbe</code>,
+        <code>update.xbe</code>, <code>downloader.xbe</code>, and <code>TDATA/</code>, saving ~60 MB on the SD card).</span></label>
+    <label class="option"><input id="include-env" type="checkbox" checked>
+      <span>Include default optimized settings file (<code>mcdub3remix_env.txt</code>: quiet logging, 720p handheld / 1080p docked, 384 MHz GPU tier).</span></label>
+    <button id="create" class="primary" disabled>Create mc3remix-nx.zip</button>
+    <p class="note" data-text="create"></p>
+    <progress id="bar" max="1" value="0" hidden></progress>
+    <div id="log" role="log" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>3. Copy it to the Switch</h2>
+    <ol>
+      <li><strong>Updating from an earlier build:</strong> if you have <code>switch/mcdub3remix-nx/</code> on your SD card, rename it to <code>switch/mc3remix-nx/</code> first to keep your saves and settings.</li>
+      <li>Extract <code>mc3remix-nx.zip</code> to the root of your SD card: it creates <code>switch/mc3remix-nx/</code> with <code>mc3remix-nx-eur.nro</code>, <code>shaders/mc3dub.dkpk</code>, and your game files.</li>
+      <li>Launch via <strong>Title Takeover</strong> (hold <strong>R</strong> while opening an installed game), or in <strong>Sphaira</strong> select Midnight Club 3: DUB Edition Remix, press <strong>X</strong>, choose <strong>Install Forwarder</strong>, and start it from the Home Screen.</li>
+      <li data-text="settings"></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Follows the format of renut_nx_ultimate_installer / juiced2-nx-installer / itc-nx-installer (GPL-3.0). See NOTICES.md.</p>
+    <p data-text="footer"></p>
+  </footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

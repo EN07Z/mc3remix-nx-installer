@@ -1,0 +1,51 @@
+# Midnight Club 3: DUB Edition Remix (Switch, native Deko3D) - v1.0.0
+# Location on SD card: sdmc:/switch/mc3remix-nx/mcdub3remix_env.txt
+# Uncomment any line below to override defaults.
+
+# Quiet logging for minimum CPU / SD overhead in normal play.
+RECOMP_QUIET=1
+
+# Resolution scale: "auto" (default) = 720p handheld (1.5 -> 1280x720) and
+# 1080p docked (2.25 -> 1920x1080), with live dock/undock & ReverseNX-RT
+# switching. Set a fixed number (e.g. 1.0, 1.5, 2.25) to override.
+#RECOMP_GL_SCALE=auto
+
+# Switch stock handheld 3D GPU performance profile (0x00020004 = official
+# Nintendo 384 MHz handheld GPU tier instead of eco 307.2 MHz; ON by default).
+#RECOMP_NX_GPU_384=1
+
+# Dedicated 3-core Switch thread pinning (C0=game, C1=nv2a/Deko3D, C2=APU/bg),
+# priority-aware guest-lock hand-off, and non-spinning 200 us GPU fence wait.
+#RECOMP_NX_PIN=1
+#RECOMP_GIL_EAGER=1
+#MC3_FENCE_SLEEP=1
+
+# Maximum real-time physics step (seconds) below 30 fps when MC3_REALTIME=1.
+#MC3_MAX_DT=0.042
+
+# SaltyNX overlay (Status Monitor Overlay FPS+RES & ReverseNX-RT): ON by default.
+#RECOMP_SALTYNX=0
+
+# HUD indicator overscan & wrap-border fix (ON by default; set 0 to disable).
+#MC3_HUD_INDICATOR_FIX=1
+
+# Maxwell GPU features (ON by default; set 0 only for troubleshooting).
+#RECOMP_DK_TILED_CACHE=1
+#RECOMP_DK_Z_COMPRESS=1
+#RECOMP_DK_SWAP_INTERVAL=1
+
+# Render quality / post-processing defaults.
+#RECOMP_GL_FXAA=1
+#RECOMP_GL_SHARPEN=0.5
+#RECOMP_GL_COLOR_Z=1
+#RECOMP_GL_DEPTH_TEX=1
+#RECOMP_GL_SIGNED_BLEND=1
+#RECOMP_GL_CUBO=1
+#RECOMP_GL_MIPS=1
+#MC3_MOVIE_HD=1
+#RECOMP_CULL=0
+
+# Diagnostics (uncomment only for troubleshooting / profiling).
+#MC3_PERF=5
+#MC3_LOG_TIME=1
+#RECOMP_FPS_LOG=1

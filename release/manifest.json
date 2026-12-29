@@ -1,0 +1,29 @@
+{
+  "package": "mc3remix-nx",
+  "title": "Midnight Club 3: DUB Edition Remix",
+  "author": "Laure Ladastra, EN07Z",
+  "version": "1.0.0",
+  "shader_modules": 199,
+  "files": [
+    {
+      "path": "mc3remix-nx-eur.nro",
+      "size": 33374031,
+      "sha256": "a6fc68d959c2ca7e92cbd3b821c42567a592572c1689c6f2a9593bf3408dee53"
+    },
+    {
+      "path": "shaders/mc3dub.dkpk",
+      "size": 360192,
+      "sha256": "1499fcb9eb07b68e9735a2664ec7533ce0f2476bcfa40dc99bc53a9ba44b4fb7"
+    },
+    {
+      "path": "mcdub3remix_env.txt",
+      "size": 1677,
+      "sha256": "5e391d8c11b01cabd5acbc0cc73b58929dbd299a5b0fd510dab305cd225c6893"
+    },
+    {
+      "path": "README.txt",
+      "size": 843,
+      "sha256": "6d04a9b3761199850f742b8f1daa70ad8d88b41ff1634de052211eedc30edcbd"
+    }
+  ]
+}

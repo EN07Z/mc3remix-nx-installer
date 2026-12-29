@@ -1,0 +1,12 @@
+.claude/
+__pycache__/
+*.log
+node_modules/
+test/out_*
+out/
+*.zip
+*.iso
+*.xbe
+*.xiso
+game/
+game-*/
