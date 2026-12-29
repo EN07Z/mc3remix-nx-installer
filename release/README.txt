@@ -5,10 +5,10 @@ Packaged by mc3remix-nx-installer (https://en07z.github.io/mc3remix-nx-installer
 
 Folder layout:
   sdmc:/switch/mc3remix-nx/
-    mc3remix-nx-eur.nro      (v1.0.0, native Deko3D renderer)
+    mc3remix-nx.nro          (v1.0.0, universal PAL Europe + NTSC-U USA, Deko3D)
     shaders/mc3dub.dkpk      (199 precompiled Maxwell DKSH modules, 351.8 KiB)
     mcdub3remix_env.txt      (optional runtime overrides)
-    game-eur/ or game-usa/   (your extracted original Xbox disc files)
+    game-eur/ or game-usa/   (your extracted original Xbox disc files; supports .lz4b)
 
 Launch:
   Open via Title Takeover (hold R while starting an installed game), NOT applet

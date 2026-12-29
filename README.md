@@ -11,7 +11,7 @@ Everything runs locally in your browser — nothing from your game disc is uploa
 From your own original Xbox *Midnight Club 3: DUB Edition Remix* `.iso` / `.xiso` (`lib/xiso.js`) or extracted game folder (`default.xbe`, `assets_x.dat`, `banks.dat`, `video/`), the installer generates `mc3remix-nx.zip` (`switch/mc3remix-nx/`):
 
 - **Game Verification (`lib/game_check.js`):** Verifies the `XBEH` header, Title ID (`54540079`), exact 64-bit FNV-1a hash of `default.xbe` (**PAL Europe** `4438fd3ef9473ce0` or **NTSC-U USA** `b9644e6610d2f14a`), and required disc files before packaging.
-- **Native Deko3D Release Bundle (`release/`):** Packages `mc3remix-nx-eur.nro` (`v1.0.0`), the precompiled `199`-module Maxwell DKSH shader pack (`shaders/mc3dub.dkpk`, `351.8 KiB`), optional default `mcdub3remix_env.txt`, and `README.txt` directly alongside your disc files. (Because `mc3dub.dkpk` is precompiled, no slow browser shader compilation is required.)
+- **Native Deko3D Release Bundle (`release/`):** Packages the universal `mc3remix-nx.nro` (`v1.0.0`, auto-detects both PAL Europe `game-eur/` and NTSC-U USA `game-usa/` / `game/`), the precompiled `199`-module Maxwell DKSH shader pack (`shaders/mc3dub.dkpk`, `351.8 KiB`), optional default `mcdub3remix_env.txt`, and `README.txt` directly alongside your disc files. (Because `mc3dub.dkpk` is precompiled, no slow browser shader compilation is required.)
 - **Optional Cleanup:** Skips unneeded Xbox update/system files (`dashupdate.xbe`, `update.xbe`, `downloader.xbe`, `TDATA/`, `$SystemUpdate/`) by default, saving ~60 MB on the SD card.
 - **Optional `.lz4b` Compression (`lib/lz4b.js`, `pack_worker.js`, `wasm/`):** Compresses game assets across all CPU cores in WebAssembly using the same `.lz4b` block-compressed format as [rr6-nx-installer](https://github.com/ChanseyIsTheBest/rr6-nx-installer) (**LZ4 HC level 9**, 256 KB blocks for `assets_x.dat`, `assets_x.dat_2`, `*.xbpf`, `*.xbck`; **ZXC level 7**, 512 KB blocks for `banks.dat`, `*.xwb`, `*.xsb`), saving ~1.3 GB on the SD card with lossless, transparent on-demand decompression in `mc3remix-nx`. `default.xbe`, `.bik` movies, and already-compressed archives (`assets_x.dat_1`/`_3`/`_4`/`_5`) are copied as-is.
 - **Streamed Download (`sw.js`, `lib/zip.js`):** Streams `mc3remix-nx.zip` directly to disk using ZIP64 without holding the archive in browser memory.
@@ -35,7 +35,7 @@ From your own original Xbox *Midnight Club 3: DUB Edition Remix* `.iso` / `.xiso
 | `lib/game_check.js` | `XBEH` header + 64-bit FNV-1a edition validator |
 | `lib/zip.js` | Streaming ZIP64 writer (including unknown-length `addStream()` for compressed entries) |
 | `lib/lz4b.js`, `pack_worker.js`, `wasm/` | `.lz4b` block-compressed packer (LZ4 1.10.0 HC + ZXC 0.15.0 WebAssembly encoders from `rr6-nx-installer`) |
-| `release/` | Shipped `mc3remix-nx-eur.nro` (`1.0.0`), `shaders/mc3dub.dkpk`, `mcdub3remix_env.txt`, `README.txt`, `manifest.json` |
+| `release/` | Shipped `mc3remix-nx.nro` (`1.0.0`, universal EUR + USA), `shaders/mc3dub.dkpk`, `mcdub3remix_env.txt`, `README.txt`, `manifest.json` |
 | `test/verify_installer.mjs` | Node verification test against an extracted disc folder |
 
 ## Testing Locally

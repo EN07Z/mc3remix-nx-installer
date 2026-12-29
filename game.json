@@ -2,7 +2,7 @@
   "title": "Midnight Club 3: DUB Edition Remix",
   "package": "mc3remix-nx",
   "app": "mcdub3remix",
-  "nro": "mc3remix-nx-eur.nro",
+  "nro": "mc3remix-nx.nro",
   "dkpk": "shaders/mc3dub.dkpk",
   "env_file": "mcdub3remix_env.txt",
   "readme_file": "README.txt",
