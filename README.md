@@ -1,7 +1,6 @@
 # mc3remix-nx-installer
 
-Browser-based Nintendo Switch SD package builder for **Midnight Club 3: DUB Edition Remix** ([EN07Z/mc3remix-nx](https://github.com/EN07Z/mc3remix-nx)), following the format of [juiced2-nx-installer](https://github.com/EN07Z/juiced2-nx-installer) and [itc-nx-installer](https://github.com/EN07Z/itc-nx-installer).
-
+Browser-based Nintendo Switch SD package builder for **Midnight Club 3: DUB Edition Remix** ([EN07Z/mc3remix-nx](https://github.com/EN07Z/mc3remix-nx)).
 - **Web Installer:** **https://en07z.github.io/mc3remix-nx-installer/**
 - **Release:** `v1.0.0` (title `Midnight Club 3: DUB Edition Remix`, author `Laure Ladastra, EN07Z`, native Deko3D renderer)
 
