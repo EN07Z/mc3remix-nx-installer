@@ -24,10 +24,10 @@ RECOMP_QUIET=1
 #RECOMP_NX_GPU_384=1
 
 # Dedicated 3-core Switch thread pinning (C0=game, C1=nv2a/Deko3D, C2=APU/bg),
-# priority-aware guest-lock hand-off, and non-spinning 200 us GPU fence wait.
+# priority-aware guest-lock hand-off, and event-driven GPU fence synchronization.
 #RECOMP_NX_PIN=1
 #RECOMP_GIL_EAGER=1
-#MC3_FENCE_SLEEP=1
+#MC3_FENCE_FIX=1
 
 # Maximum real-time physics step (seconds) below 30 fps when MC3_REALTIME=1.
 #MC3_MAX_DT=0.042

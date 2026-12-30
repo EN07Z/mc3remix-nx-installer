@@ -13,7 +13,7 @@
     {
       "path": "mc3remix-nx.nro",
       "size": 33468239,
-      "sha256": "27b81cce43ecb92664d8578be0df26c79d83c15876416b7ffcbcdce461d7eb3c"
+      "sha256": "a6e119f65d5670f5707c5f4d6456b82da5959dad8f3ea69fd4f5911b0ad89e12"
     },
     {
       "path": "shaders/mc3dub.dkpk",
@@ -22,8 +22,8 @@
     },
     {
       "path": "mcdub3remix_env.txt",
-      "size": 2254,
-      "sha256": "14b20ef26add567d2d01417501720d4f926ef603ff63b6d92fc2d78114528246"
+      "size": 2256,
+      "sha256": "e1106053ef4e15acfb9c77086abeb0e5805169d7560e85508dcce7a5a0cfc910"
     },
     {
       "path": "README.txt",
