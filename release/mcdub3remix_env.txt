@@ -24,8 +24,10 @@ RECOMP_QUIET=1
 #RECOMP_NX_GPU_384=1
 
 # Dedicated 3-core Switch thread pinning (C0=game, C1=nv2a/Deko3D, C2=APU/bg),
-# priority-aware guest-lock hand-off, and event-driven GPU fence synchronization.
+# hardware display VSync lock (viGetDisplayVsyncEvent), priority-aware
+# guest-lock hand-off, and event-driven GPU fence synchronization.
 #RECOMP_NX_PIN=1
+#RECOMP_NX_HW_VSYNC=1
 #RECOMP_GIL_EAGER=1
 #MC3_FENCE_FIX=1
 
@@ -44,9 +46,11 @@ RECOMP_QUIET=1
 #MC3_DRIVE_FLIP_FACE=1
 
 # Maxwell GPU features (ON by default; set 0 only for troubleshooting).
+# Swap interval "auto" (default) locks to 2 (exact 33.33 ms / 30 FPS cadence)
+# and automatically switches to 1 if 60 FPS flips are submitted.
 #RECOMP_DK_TILED_CACHE=1
 #RECOMP_DK_Z_COMPRESS=1
-#RECOMP_DK_SWAP_INTERVAL=1
+#RECOMP_DK_SWAP_INTERVAL=auto
 
 # Render quality / post-processing defaults.
 #RECOMP_GL_FXAA=1
