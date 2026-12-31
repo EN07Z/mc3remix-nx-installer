@@ -21,8 +21,9 @@ From your own original Xbox *Midnight Club 3: DUB Edition Remix* `.iso` / `.xiso
 1. Open **https://en07z.github.io/mc3remix-nx-installer/** in **Chrome** or **Edge** (do not use embedded in-app webviews).
 2. Choose your original Xbox `.iso` / `.xiso` or extracted *Midnight Club 3: DUB Edition Remix* folder.
 3. Click **Create mc3remix-nx.zip**.
-4. Extract `mc3remix-nx.zip` to the root of your Switch SD card (`sdmc:/switch/mc3remix-nx/`). If upgrading from an earlier build, rename `sdmc:/switch/mcdub3remix-nx/` to `sdmc:/switch/mc3remix-nx/` first to keep your saves and settings.
-5. Launch via **Title Takeover** (hold **R** while opening an installed game), or in **Sphaira** find the game, press **X** to open Options, choose **Install Forwarder**, make sure **Address Space** is set to **39-bit**, choose **Create Forwarder**, and start it from the Home Screen.
+4. If you have an older version in `switch/mcdub3remix-nx/`, rename it to `switch/mc3remix-nx/` first to keep your saves.
+5. Extract the zip to the root of the SD card: it makes `switch/mc3remix-nx/`.
+6. In **Sphaira**, find the game, press **X** to open Options and choose **Install Forwarder**. Make sure **Address Space** is set to **39-bit**, choose **Create Forwarder**, then start the game from the Home Screen.
 
 ## Project Structure
 
