@@ -12,7 +12,9 @@ Folder layout:
 
 Launch:
   Open via Title Takeover (hold R while starting an installed game), NOT applet
-  mode, or install a forwarder with Sphaira.
+  mode, or in Sphaira find the game, press X (Options) -> Install Forwarder,
+  set Address Space to 39-bit, choose Create Forwarder, and start it from the
+  Home Screen.
 
 Updating from an earlier build:
   Rename sdmc:/switch/mcdub3remix-nx/ to sdmc:/switch/mc3remix-nx/ and
