@@ -40,7 +40,7 @@
   ],
   "texts": {
     "game": "Your original Xbox disc of <em>Midnight Club 3: DUB Edition Remix</em> (PAL Europe or NTSC-U USA) as an <code>.iso</code> / <code>.xiso</code> image, or the folder it was extracted to (with <code>default.xbe</code>, <code>assets_x.dat</code>, <code>banks.dat</code>, and <code>video/</code>).",
-    "create": "The package includes the native Deko3D Switch NRO, the precompiled 199-module Maxwell shader pack (<code>shaders/mc3dub.dkpk</code>), and your game files. The zip streams straight to disk as it is written.",
+    "create": "The package includes the native Deko3D Switch NRO, the precompiled 381-module Maxwell shader pack (<code>shaders/mc3dub.dkpk</code>), and your game files. The zip streams straight to disk as it is written.",
     "settings": "Optional runtime overrides live in <code>switch/mc3remix-nx/mcdub3remix_env.txt</code> (defaults: 720p handheld / 1080p docked, 384 MHz handheld GPU tier, SaltyNX enabled, FXAA + 0.5 sharpening).",
     "footer": "Midnight Club is a trademark of Take-Two Interactive / Rockstar Games. This project is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, Microsoft, or Nintendo."
   }

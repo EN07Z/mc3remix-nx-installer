@@ -6,7 +6,7 @@ Packaged by mc3remix-nx-installer (https://en07z.github.io/mc3remix-nx-installer
 Folder layout:
   sdmc:/switch/mc3remix-nx/
     mc3remix-nx.nro          (v1.0.0, universal PAL Europe + NTSC-U USA, Deko3D)
-    shaders/mc3dub.dkpk      (199 precompiled Maxwell DKSH modules, 351.8 KiB)
+    shaders/mc3dub.dkpk      (381 precompiled Maxwell DKSH modules, 477.0 KiB)
     mcdub3remix_env.txt      (optional runtime overrides)
     game/                    (your extracted original Xbox disc files; supports .lz4b)
 

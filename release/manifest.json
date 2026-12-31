@@ -7,18 +7,18 @@
     "eur",
     "usa"
   ],
-  "shader_modules": 370,
+  "shader_modules": 381,
   "lz4b": true,
   "files": [
     {
       "path": "mc3remix-nx.nro",
-      "size": 33472335,
-      "sha256": "eff310dea9965b49f004033ce0905aecf763fd8d33b41b51353517c1f4c442e3"
+      "size": 33476431,
+      "sha256": "091bf2f76a108cf06e7da4246877e34d18ea2bbb22fab32afd14dc8e479a04a6"
     },
     {
       "path": "shaders/mc3dub.dkpk",
-      "size": 462080,
-      "sha256": "7af78f7f5603d9cfa5a3ce1ca1a3dcf1e8c698c1b67a69d5855190953fb19ccc"
+      "size": 488448,
+      "sha256": "154a290867182ed56eb21556447ed80a79725f01fe3e96a857023056200cfc7e"
     },
     {
       "path": "mcdub3remix_env.txt",
@@ -28,7 +28,7 @@
     {
       "path": "README.txt",
       "size": 989,
-      "sha256": "d036ca01b950ab7a259a46fa03496dfc39acba8ba0ac4a5be3968859d6a51b7d"
+      "sha256": "ff7c22e641d8dc0904e28870e304dc2622cf070a89a01f6a7b32024d92f65bb3"
     }
   ]
 }
